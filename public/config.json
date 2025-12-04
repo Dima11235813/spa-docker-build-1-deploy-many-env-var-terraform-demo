@@ -1,0 +1,12 @@
+{
+  "appName": "${VITE_APP_NAME}",
+  "version": "${VITE_VERSION}",
+  "environment": "${VITE_ENVIRONMENT}",
+  "envName": "${VITE_ENV_NAME}",
+  "apiUrl": "${VITE_API_URL}",
+  "featureFlags": "${VITE_FEATURE_FLAGS}",
+  "maxRetries": "${VITE_MAX_RETRIES}",
+  "enableLogging": "${VITE_ENABLE_LOGGING}",
+  "allowedOrigins": "${VITE_ALLOWED_ORIGINS}"
+}
+
