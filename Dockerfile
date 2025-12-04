@@ -22,28 +22,33 @@ COPY nginx/nginx.conf /etc/nginx/conf.d/default.conf.template
 
 # ============================================================================
 # Terraform-passed environment variables
+# ============================================================================
+# These environment variables are expected to be passed by Terraform at runtime
+# via docker run -e or container environment configuration.
+# Defaults are provided for local testing. Terraform will override these values.
+# ============================================================================
 
 # Application metadata
-ENV VITE_APP_NAME=${VITE_APP_NAME:-my-app}
-ENV VITE_APP_TITLE=${VITE_APP_TITLE:-my-app}
-ENV VITE_APP_DESCRIPTION=${VITE_APP_DESCRIPTION:-"My Application"}
-ENV VITE_VERSION=${VITE_VERSION:-1.0.0}
+ENV VITE_APP_NAME=my-app
+ENV VITE_APP_TITLE=my-app
+ENV VITE_APP_DESCRIPTION="My Application"
+ENV VITE_VERSION=1.0.0
 
 # Environment configuration
-ENV VITE_ENVIRONMENT=${VITE_ENVIRONMENT:-production}
-ENV VITE_ENV_NAME=${VITE_ENV_NAME:-production}
+ENV VITE_ENVIRONMENT=production
+ENV VITE_ENV_NAME=production
 
 # API configuration
-ENV VITE_API_URL=${VITE_API_URL:-https://api.example.com}
+ENV VITE_API_URL=https://api.example.com
 
 # Feature flags and application settings
-ENV VITE_FEATURE_FLAGS=${VITE_FEATURE_FLAGS:-feature1,feature2,feature3}
-ENV VITE_MAX_RETRIES=${VITE_MAX_RETRIES:-3}
-ENV VITE_ENABLE_LOGGING=${VITE_ENABLE_LOGGING:-true}
-ENV VITE_ALLOWED_ORIGINS=${VITE_ALLOWED_ORIGINS:-https://example.com,https://app.example.com}
+ENV VITE_FEATURE_FLAGS=feature1,feature2,feature3
+ENV VITE_MAX_RETRIES=3
+ENV VITE_ENABLE_LOGGING=true
+ENV VITE_ALLOWED_ORIGINS=https://example.com,https://app.example.com
 
 # HTML metadata
-ENV VITE_HTML_LANG=${VITE_HTML_LANG:-en}
+ENV VITE_HTML_LANG=en
 
 COPY --from=build /web/dist /usr/share/nginx/html/apps/env-var-demo
 

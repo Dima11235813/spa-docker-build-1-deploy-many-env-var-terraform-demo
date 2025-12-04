@@ -57,13 +57,20 @@ echo
 ###############################################################################
 echo "[init_env] Terraform-passed variables (VITE_*):"
 echo "-----------------------------------------"
-env | grep '^VITE_' | sort | while IFS='=' read -r key value; do
-    echo "  $key=$value"
-done
+VITE_VARS=$(env | grep '^VITE_' | sort)
+if [ -z "$VITE_VARS" ]; then
+    echo "  (none found - using Dockerfile ENV defaults)"
+    echo "[init_env] ⚠ WARNING: No VITE_* variables found in environment!"
+    echo "[init_env] Using default values from Dockerfile ENV statements."
+else
+    echo "$VITE_VARS" | while IFS='=' read -r key value; do
+        echo "  $key=$value"
+    done
+    echo "[init_env] Found VITE_* variables - these will be used for substitution"
+fi
 echo "-----------------------------------------"
-echo "[init_env] Exporting VITE_* variables for envsubst..."
-export $(env | grep '^VITE_' | xargs)
-echo "[init_env] Variables exported"
+echo "[init_env] Variables are already in environment (from Dockerfile ENV or Terraform -e flags)"
+echo "[init_env] envsubst will use these automatically - no explicit export needed"
 echo
 
 ###############################################################################
@@ -89,8 +96,17 @@ render_file() {
     head -n 10 "$input" | sed 's/^/  | /'
     echo
 
+    # Use a temporary file to avoid truncation when input and output are the same
     # envsubst will substitute any ${VAR} encountered in the template
-    envsubst < "$input" > "$output"
+    if [ "$input" = "$output" ]; then
+        # If input and output are the same, use a temp file
+        temp_output="${output}.tmp"
+        envsubst < "$input" > "$temp_output"
+        mv "$temp_output" "$output"
+    else
+        # If they're different, we can write directly
+        envsubst < "$input" > "$output"
+    fi
 
     echo "[init_env] ✓ Rendered → $output"
     
