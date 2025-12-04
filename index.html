@@ -4,11 +4,15 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="${VITE_APP_DESCRIPTION:-My App Description}" />
-    <title>${VITE_APP_TITLE:-my-app}</title>
+    <meta name="description" content="${VITE_APP_DESCRIPTION}" />
+    <title>API URL CALLED BY THIS APP ${VITE_API_URL}</title>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Logging enables -->
+     <div>
+      ${VITE_ENABLE_LOGGING}
+     </div>
   </body>
 </html>

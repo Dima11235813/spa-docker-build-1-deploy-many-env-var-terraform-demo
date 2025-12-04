@@ -13,5 +13,5 @@ fi
 
 # Start nginx in foreground
 echo "Starting nginx..."
-exec nginx -g "daemon off;"
+exec nginx -g "daemon off
 

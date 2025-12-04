@@ -7,6 +7,7 @@
   "featureFlags": "${VITE_FEATURE_FLAGS}",
   "maxRetries": "${VITE_MAX_RETRIES}",
   "enableLogging": "${VITE_ENABLE_LOGGING}",
-  "allowedOrigins": "${VITE_ALLOWED_ORIGINS}"
+  "allowedOrigins": "${VITE_ALLOWED_ORIGINS}",
+  "description": "${VITE_APP_DESCRIPTION}"
 }
 

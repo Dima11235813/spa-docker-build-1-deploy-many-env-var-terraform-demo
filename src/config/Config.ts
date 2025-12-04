@@ -1,17 +1,20 @@
-// Enum for config keys
-export enum ConfigKey {
-  APP_NAME = 'appName',
-  VERSION = 'version',
-  ENVIRONMENT = 'environment',
-  ENV_NAME = 'envName',
-  API_URL = 'apiUrl',
-  FEATURE_FLAGS = 'featureFlags',
-  MAX_RETRIES = 'maxRetries',
-  ENABLE_LOGGING = 'enableLogging',
-  ALLOWED_ORIGINS = 'allowedOrigins',
-}
+// Config keys as const object (erasable syntax)
+export const ConfigKey = {
+  APP_NAME: 'appName',
+  VERSION: 'version',
+  ENVIRONMENT: 'environment',
+  ENV_NAME: 'envName',
+  API_URL: 'apiUrl',
+  FEATURE_FLAGS: 'featureFlags',
+  MAX_RETRIES: 'maxRetries',
+  ENABLE_LOGGING: 'enableLogging',
+  ALLOWED_ORIGINS: 'allowedOrigins',
+} as const;
 
-// Type for config record - enum keys to string values (all optional)
+// Type for config key values
+export type ConfigKey = typeof ConfigKey[keyof typeof ConfigKey];
+
+// Type for config record - config keys to string values (all optional)
 export type ConfigRecord = Partial<Record<ConfigKey, string>>;
 
 /**
