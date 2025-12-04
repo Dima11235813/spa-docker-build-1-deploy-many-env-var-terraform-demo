@@ -104,37 +104,8 @@ render_file() {
 # Render each template
 ###############################################################################
 
-# config.json (optional)
-render_file "$TEMPLATE_DIR/config.template.json" "$TEMPLATE_DIR/config.json"
-
-# index.html (optional)
-render_file "$TEMPLATE_DIR/index.template.html" "$TEMPLATE_DIR/index.html"
-
-###############################################################################
-# Process nginx config template if it exists
-###############################################################################
-NGINX_CONF_TEMPLATE="/etc/nginx/conf.d/default.conf.template"
-NGINX_CONF="/etc/nginx/conf.d/default.conf"
-
-if [ -f "$NGINX_CONF_TEMPLATE" ]; then
-    echo "[init_env] Processing nginx config template..."
-    echo "  input : $NGINX_CONF_TEMPLATE"
-    echo "  output: $NGINX_CONF"
-    
-    # Ensure VITE_BASE_PATH starts with / for nginx location blocks
-    NGINX_BASE_PATH="${VITE_BASE_PATH:-apps/env-var-demo}"
-    NGINX_BASE_PATH=$(echo "$NGINX_BASE_PATH" | sed 's|^/||')
-    if [ -n "$NGINX_BASE_PATH" ]; then
-        NGINX_BASE_PATH="/${NGINX_BASE_PATH}"
-    else
-        NGINX_BASE_PATH="/"
-    fi
-    export VITE_BASE_PATH="$NGINX_BASE_PATH"
-    
-    envsubst < "$NGINX_CONF_TEMPLATE" > "$NGINX_CONF"
-    echo "[init_env] ✓ Nginx config processed (base path: $NGINX_BASE_PATH)"
-    echo
-fi
+render_file "$TEMPLATE_DIR/config.json" "$TEMPLATE_DIR/config.json"
+render_file "$TEMPLATE_DIR/index.html" "$TEMPLATE_DIR/index.html"
 
 ###############################################################################
 # Completion
